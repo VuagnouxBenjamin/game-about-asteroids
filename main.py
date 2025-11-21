@@ -10,15 +10,22 @@ def main():
     
     pygame.init()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    clock = pygame.time.Clock()
+    dt = 0
 
+    # Game loop
     while True:
         log_state()
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 return
-
-        screen.fill("red")
+        
+        # update screen
+        screen.fill("black")
         pygame.display.flip()
+
+        # synchronise screen to game framerate
+        dt = clock.tick(60.0) / 1000
 
 
 if __name__ == "__main__":
