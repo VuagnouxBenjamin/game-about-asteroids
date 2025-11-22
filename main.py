@@ -27,6 +27,7 @@ def main():
         screen.fill("black")
         ## --- after filling the background - AKA : First action of the frame
 
+        player.update(dt)
         player.draw(screen)
 
 
