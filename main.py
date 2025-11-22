@@ -14,6 +14,9 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
     # Game loop
@@ -27,8 +30,9 @@ def main():
         screen.fill("black")
         ## --- after filling the background - AKA : First action of the frame
 
-        player.update(dt)
-        player.draw(screen)
+        updatable.update(dt)
+        for to_be_drawn in drawable: 
+            to_be_drawn.draw(screen)
 
 
         ## --- before flipping to the last frame - AKA : Last action of the frame
