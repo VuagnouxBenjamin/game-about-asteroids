@@ -1,6 +1,7 @@
 import pygame
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 from logger import log_state
+from player import Player
 
 
 def main():
@@ -13,6 +14,8 @@ def main():
     clock = pygame.time.Clock()
     dt = 0
 
+    player = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+
     # Game loop
     while True:
         log_state()
@@ -22,6 +25,12 @@ def main():
         
         # update screen
         screen.fill("black")
+        ## --- after filling the background - AKA : First action of the frame
+
+        player.draw(screen)
+
+
+        ## --- before flipping to the last frame - AKA : Last action of the frame
         pygame.display.flip()
 
         # synchronise screen to game framerate
